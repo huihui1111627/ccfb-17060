@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>酒庄传感器 · 共享扫描监控</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <h1>共享扫描引擎 <small>Shared Scan Monitor</small></h1>
+  </div>
+  <div class="mode-switch">
+    <span id="mode-label" class="mode-label">共享读取：开启</span>
+    <label class="switch">
+      <input type="checkbox" id="sharing-toggle" checked />
+      <span class="slider"></span>
+    </label>
+  </div>
+</header>
+
+<section class="stat-grid" id="stat-grid">
+  <div class="stat-card"><div class="stat-label">逻辑读取（各扫各的合计）</div><div class="stat-value" id="logical-bytes">–</div></div>
+  <div class="stat-card accent"><div class="stat-label">实际磁盘读取</div><div class="stat-value" id="physical-bytes">–</div></div>
+  <div class="stat-card saved"><div class="stat-label">相比独立扫描节省</div><div class="stat-value" id="saved-bytes">–</div><div class="stat-sub" id="saved-ratio">–</div></div>
+  <div class="stat-card"><div class="stat-label">物理读次数</div><div class="stat-value" id="physical-reads">–</div></div>
+  <div class="stat-card"><div class="stat-label">块服务次数</div><div class="stat-value" id="blocks-served">–</div></div>
+  <div class="stat-card"><div class="stat-label">在跑 / 完成 / 取消</div><div class="stat-value"><span id="active-q">0</span> / <span id="done-q">0</span> / <span id="cancel-q">0</span></div></div>
+  <div class="stat-card"><div class="stat-label">驻留块 / 内存</div><div class="stat-value" id="resident">–</div></div>
+</section>
+
+<main class="panels">
+  <section class="panel panel-queries">
+    <div class="panel-head">
+      <h2>查询与共享分组</h2>
+      <div class="legend">
+        <span><i class="swatch disk"></i>本查询读盘</span>
+        <span><i class="swatch cache"></i>命中共享副本</span>
+        <span><i class="swatch slow"></i>慢过滤</span>
+      </div>
+    </div>
+    <div id="groups"></div>
+  </section>
+
+  <section class="panel panel-blocks">
+    <div class="panel-head"><h2>数据块服务情况（读入内存后服务了几个查询）</h2></div>
+    <table class="block-table">
+      <thead><tr><th>表</th><th>块号</th><th>状态</th><th>服务查询数</th><th>物理读次数</th><th>已载列数</th><th>内存字节</th><th>最近服务</th></tr></thead>
+      <tbody id="block-rows"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="footer">
+  <span id="updated">未刷新</span>
+  <span>每 1 秒自动刷新 · 进度条在同一共享组内叠放</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
